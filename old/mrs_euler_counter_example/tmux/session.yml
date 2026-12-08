@@ -3,7 +3,7 @@ name: simulation
 startup_window: node
 socket_name: mrs
 attach: false
-tmux_options: -f /etc/ctu-mrs/tmux.conf
+tmux_options: -f <%= `ros2 pkg prefix --share mrs_uav_core`.strip %>/config/tmux.conf
 windows:
   - roscore:
       layout: tiled

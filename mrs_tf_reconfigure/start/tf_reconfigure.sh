@@ -27,12 +27,12 @@ SESSION_NAME=mav
 
 # following commands will be executed first in each window
 # * do NOT put ; at the end
-pre_input="export UAV_NAME='uav1'"
+pre_input="export UAV_NAME='uav1' RMW_IMPLEMENTATION=\${RMW_IMPLEMENTATION:-rmw_zenoh_cpp}"
 
 # define commands
 # 'name' 'command'
 input=(
-  'Zenoh' "ros2 run rmw_zenoh_cpp rmw_zenohd
+  'Zenoh' "if [ \"\$RMW_IMPLEMENTATION\" = \"rmw_zenoh_cpp\" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo \"RMW_IMPLEMENTATION=\$RMW_IMPLEMENTATION, the zenoh router is not needed\"; fi
 "
   'TfReconfigure' "ros2 launch mrs_tf_reconfigure tf_reconfigure.launch.py
 "
@@ -55,7 +55,7 @@ attach=true
 ### DO NOT MODIFY BELOW ###
 ###########################
 
-export TMUX_BIN="/usr/bin/tmux -L mrs -f /etc/ctu-mrs/tmux.conf"
+export TMUX_BIN="/usr/bin/tmux -L mrs -f $(ros2 pkg prefix --share mrs_uav_core)/config/tmux.conf"
 
 # find the session
 FOUND=$( $TMUX_BIN ls | grep $SESSION_NAME )
